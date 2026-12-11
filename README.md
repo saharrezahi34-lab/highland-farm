@@ -1,319 +1,66 @@
-# Highland Farm — Website Concept
+# Highland Farm — website concept
 
-A modern, responsive, multi-page website concept for Highland Farm, a family-owned garden center and farm market in Scarborough, Maine.
+A multi-page, front-end-only website concept for Highland Farm in Scarborough, Maine. The project uses semantic HTML, CSS and vanilla JavaScript; it does not use a framework, backend, AI service, payment flow or third-party API. Google Fonts and Google Maps are the only external website resources used by the pages; Pexels stock photographs are stored locally as optimized WebP assets.
 
-The project is built with semantic HTML5, CSS3, and vanilla JavaScript. It is a front-end-only implementation and does not use a JavaScript framework, backend, payment system, AI service, or third-party API.
+## Run locally
 
-External resources include Google Fonts, Google Maps, and illustrative stock photographs hosted by Pexels.
-
----
-
-## 1. Project Pages
-
-The website includes the following pages:
-
-| Page | File | Description |
-|---|---|---|
-| Home | `index.html` | Seasonal homepage, services, highlights, events, and opening information. |
-| Garden Center | `garden-center.html` | Annuals, perennials, shrubs, trees, native plants, gardening supplies, and growing practices. |
-| Farm Market | `farm-market.html` | Seasonal market information, Maine-grown produce, and Farmshare details. |
-| Landscape Design & Coaching | `landscape-design-coaching.html` | Landscape design services, coaching information, and consultation request form. |
-| Bulk Materials & Delivery | `bulk-materials-delivery.html` | Mulch, loam, compost, and interactive cubic-yard calculator. |
-| Events & Workshops | `events-workshops.html` | Event listings, workshop filters, seasonal information, and gift-card details. |
-| Our Story | `our-story.html` | Highland Farm history, growing philosophy, and verified awards. |
-| FAQ | `faq.html` | Frequently asked questions with an accessible accordion. |
-| Visit & Contact | `visit-contact.html` | Address, telephone, hours, map, contact form, newsletter form, and careers information. |
-| 404 | `404.html` | Custom page-not-found experience. |
-
----
-
-## 2. Technologies Used
-
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Google Fonts
-- Google Maps embed
-- Pexels stock photography
-- iCalendar file generation for dated events
-
-No frameworks or build tools are required.
-
----
-
-## 3. Project Structure
-
-```text
-Highland-Farm/
-│
-├── index.html
-├── garden-center.html
-├── farm-market.html
-├── landscape-design-coaching.html
-├── bulk-materials-delivery.html
-├── events-workshops.html
-├── our-story.html
-├── faq.html
-├── visit-contact.html
-├── 404.html
-│
-├── css/
-│   ├── style.css
-│   └── polish.css
-│
-├── js/
-│   └── main.js
-│
-├── data/
-│   ├── business.js
-│   ├── seasons.js
-│   ├── events.js
-│   └── faq.js
-│
-├── assets/
-│   └── images/
-│
-├── screenshots/
-├── recording/
-│
-├── README.md
-├── CREDITS.md
-├── robots.txt
-└── sitemap.xml
-```
-
-*The structure above describes the intended project organization. Optional files and folders should only be included when they actually exist in the delivered project.*
-
----
-
-## 4. Run Locally
-
-No installation or dependency setup is required.
-
-### Option 1: Open Directly
-
-Open `index.html` in a modern web browser.
-
-### Option 2: Use a Local HTTP Server
-
-Open a terminal in the project directory and run:
+Open `index.html` in a modern browser, or serve the folder with any static HTTP server. For example:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open:
+Then visit `http://localhost:8000/`.
 
-```text
-http://localhost:8000/
-```
+## Pages
 
----
+- `index.html` — seasonal home page, trust strip, service navigation, growing approach, events and hours.
+- `garden-center.html` — annuals, perennials, shrubs, trees, native and pollinator-friendly plants, supplies and beneficial insects.
+- `farm-market.html` — June–October market season, Highland Farm fields and other Maine farms, Farmshare information.
+- `landscape-design-coaching.html` — design/coaching paths, preparation guidance and four-step consultation request.
+- `bulk-materials-delivery.html` — mulch, loam and compost calculator with up to three beds and quote prefill.
+- `events-workshops.html` — event/workshop filters, seasonal listings, Holiday Extravaganza and gift-card information.
+- `our-story.html` — since-1949 history, growing approach and verified awards.
+- `faq.html` — keyboard-operable accordion with links to relevant pages.
+- `visit-contact.html` — address, phone, Maine-time hours, map, local-only contact and newsletter forms, careers information.
+- `404.html` — friendly not-found page.
 
-## 5. Main Features
+## Data and behavior
 
-### Seasonal Homepage
+- `data/business.js` — business address, phone, opening hours and Farm Market season.
+- `data/seasons.js` — four season definitions and seasonal home-page content.
+- `data/events.js` — event/workshop data. Undated entries remain undated and are not offered as downloadable calendar files.
+- `data/faq.js` — FAQ content.
+- `js/main.js` — navigation, Maine-time status, seasonal preview, calculator, form steps, event filtering, iCalendar generation for dated events, FAQ and subtle reveal motion.
 
-- Four seasonal content variations.
-- Seasonal preview using a URL date parameter.
-- Maine-local-time seasonal and opening status.
-- Responsive homepage sections.
+The seasonal preview can be tested with `?date=2026-07-15` or any valid `YYYY-MM-DD` date. The date shown in preview mode is a preview date; normal season and opening status are derived with `America/New_York`.
 
-Example preview URL:
+All forms are demonstrations in the browser only. They do not send, store or subscribe information with Highland Farm. The consultation upload validates up to five JPG, PNG or WebP files, each no larger than 8 MB, and displays local previews.
 
-```text
-?date=2026-07-15
-```
+## Design and accessibility
 
-The preview date is used for seasonal content testing. Normal opening status and seasonal behavior use the `America/New_York` time zone.
+The design uses Fraunces and Nunito Sans from Google Fonts, a forest/soil/harvest palette, page-specific hero treatments, keyboard focus states, reduced-motion support, a keyboard-accessible mobile menu that closes with Escape, and responsive layouts. `css/polish.css` contains the current art direction and responsive refinements; `css/style.css` contains shared component foundations.
 
-### Garden Center
-
-- Annuals and perennials.
-- Shrubs and trees.
-- Native and pollinator-friendly plants.
-- Gardening supplies.
-- Beneficial-insect growing approach.
-
-### Farm Market
-
-- June–October seasonal market information.
-- Highland Farm fields and other Maine farms.
-- Farmshare information.
-
-### Landscape Design & Coaching
-
-- Landscape design and coaching information.
-- Preparation guidance.
-- Four-step consultation form.
-- Support for up to five image uploads.
-- JPG, PNG, and WebP file validation.
-- Maximum upload size of 8 MB per image.
-
-### Bulk Materials Calculator
-
-- Mulch, loam, and compost information.
-- Rectangle and circle bed calculations.
-- Support for up to three garden beds.
-- Cubic-yard calculation.
-- Quote form prefill.
-
-### Events & Workshops
-
-- Event and workshop filtering.
-- Seasonal event information.
-- Holiday Extravaganza information.
-- iCalendar downloads for events with confirmed dates.
-
-Undated events are not assigned invented dates.
-
-### Visit & Contact
-
-- Business address and telephone information.
-- Maine-time opening status.
-- Google Maps embed.
-- Contact form demonstration.
-- Newsletter form demonstration.
-- Careers information.
-
-### FAQ
-
-- Keyboard-accessible accordion.
-- Links to relevant website pages.
-
----
-
-## 6. Forms and Data Handling
-
-All forms are front-end demonstrations only.
-
-They do not send information to Highland Farm, store submissions on a server, or subscribe visitors to an actual mailing list.
-
-The consultation form validates uploaded images locally and displays previews in the browser.
-
-No backend, payment processing, or external API integration is included.
-
----
-
-## 7. Design and Accessibility
-
-The design uses:
-
-- Fraunces and Nunito Sans typography.
-- Forest, soil, and harvest-inspired colors.
-- Page-specific hero sections.
-- Responsive layouts.
-- Shared navigation and footer components.
-- Keyboard focus states.
-- Accessible mobile navigation.
-- Escape-key support for closing the mobile menu.
-- Reduced-motion support.
-- Descriptive image alternative text.
-- Responsive image cropping.
-- Subtle reveal animations.
-
-The website is designed to support desktop, tablet, and mobile screen sizes.
-
----
-
-## 8. The 15 Source-Brief Improvements
-
-The following improvements were implemented as part of the website development:
+## The 15 source-brief problems addressed
 
 1. Replaced the raw website-address treatment with a Highland Farm text identity in the header and footer.
-2. Removed stray menu and social text and retained labelled navigation and social links.
+2. Removed stray menu/social text and retained labelled navigation and social links.
 3. Replaced the dead About destination with a working Our Story page link.
-4. Added unique page titles and meta descriptions.
-5. Centralized business hours and Farm Market season data.
-6. Organized seasonal event data and avoided inventing unconfirmed event dates.
-7. Added relevant internal links throughout the FAQ.
-8. Added a contact form, map embed, and encoded directions URL.
-9. Standardized telephone links using `tel:+12078832861`.
-10. Added illustrative stock photography with descriptive alt text and responsive image treatment.
-11. Presented verified award names as text instead of generic award badges.
-12. Kept Garden Center content within the Highland Farm website.
-13. Kept gift-card and workshop information within the Highland Farm website.
-14. Revised and standardized website copy for natural American English.
-15. Updated social links to HTTPS and created a local share-card asset.
+4. Added unique page titles and meta descriptions, including Our Story, FAQ and Visit & Contact.
+5. Centralized opening hours and Farm Market months in `data/business.js`; displayed open-now and market-season states in Maine time.
+6. Moved seasonal event data into `data/events.js`; dates without a confirmed year are not presented as dated calendar entries.
+7. Added relevant internal links from FAQ answers to the pages they describe.
+8. Added a contact form, map embed and encoded directions URL.
+9. Standardized telephone links as `tel:+12078832861`.
+10. Replaced empty photographic placeholders with genuine Pexels photographs, using descriptive alt text, responsive object-fit cropping and lazy loading for below-the-fold images. Stock photos are illustrative and are not represented as photographs of Highland Farm itself.
+11. Presented the two verified award names as text rather than reusing a generic award badge.
+12. Kept Garden Center content on the Highland Farm site.
+13. Kept gift-card and workshop information within the Highland Farm site rather than linking to a separate shop.
+14. Rewrote and normalized copy for natural American English and consistent formatting.
+15. Updated social links to HTTPS and created a new local share-card asset.
 
----
+## Current verification status
 
-## 9. Photography and Credits
+Source-level checks have been run for JavaScript syntax, page count, one H1 per page, unique title/description metadata, local link targets, shared footer attribution, and the minimum 12px authored font-size floor. These checks do not replace browser testing or a W3C validation run.
 
-The website uses illustrative stock photographs hosted by Pexels.
-
-These photographs are intended to support the visual design and are not represented as actual photographs of Highland Farm, its employees, customers, greenhouses, or property.
-
-Photographer information and original source-page links are documented in:
-
-`CREDITS.md`
-
-Some image resources are externally hosted. Their availability depends on an active internet connection and the external image host.
-
----
-
-## 10. Verification and Testing
-
-The following source-level checks have been performed:
-
-- JavaScript syntax checks.
-- Page count checks.
-- One H1 per page checks.
-- Unique title and meta description checks.
-- Local link target checks.
-- Shared footer attribution checks.
-- Minimum authored font-size checks.
-
-These checks do not replace full browser testing.
-
-### Remaining Final Verification
-
-The following tasks must be completed against the final deployed website:
-
-- Lighthouse Desktop audit.
-- Lighthouse Mobile audit.
-- W3C HTML validation.
-- Browser testing of all pages and interactive features.
-- Verification of externally hosted photographs.
-- Final screenshot review.
-- Final recording review.
-
-No Lighthouse scores or W3C validation results are claimed in this document until the actual reports have been generated.
-
----
-
-## 11. Project Limitations
-
-- This is a front-end-only website concept.
-- Forms do not submit to a real business server.
-- Newsletter subscriptions are demonstrations only.
-- No payment processing is provided.
-- No third-party API integration is included.
-- Stock photographs are illustrative rather than actual Highland Farm photography.
-- Externally hosted images, fonts, and map resources require internet access.
-
----
-
-## 12. Final Deliverables
-
-The final project handover should include:
-
-1. Live website link.
-2. GitHub repository link.
-3. Before-and-after screenshots for the required pages and screen sizes.
-4. Lighthouse Desktop report screenshot.
-5. Lighthouse Mobile report screenshot.
-6. W3C Validator screenshot.
-7. A 2–3 minute screen recording demonstrating the website and its features.
-8. Completed `README.md`.
-9. Completed `CREDITS.md`.
-10. A final ZIP containing the project source files and required evidence.
-
-The final ZIP should not contain unnecessary development folders such as `node_modules`, `.next`, or `dist`.
-
----
-
-**Project:** Highland Farm Website Concept  
-**Location:** Scarborough, Maine, USA  
-**Technology:** HTML, CSS, Vanilla JavaScript  
-**Project Type:** Responsive Multi-Page Front-End Website
+Genuine Pexels photographs are stored in `assets/images/` as optimized WebP files, and all HTML pages reference these local assets. Photographer names and original Pexels photo-page URLs are listed in `CREDITS.md`. The evidence directories remain empty rather than containing fabricated screenshots, Lighthouse results, validator captures or a screen recording. A live deployment is required before canonical URLs, sitemap and robots directives can be finalized against the production domain.
